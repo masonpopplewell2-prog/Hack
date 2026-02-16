@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hacker Screen</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+  overflow: hidden;
+}
+
+#terminal {
+  white-space: pre-wrap;
+  padding: 20px;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+
+<script>
+const terminal = document.getElementById("terminal");
+
+const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789{}[]<>/\\|#@$%^&*";
+let text = "";
+
+function randomLine() {
+  let line = "";
+  let length = Math.floor(Math.random() * 60) + 20;
+  for (let i = 0; i < length; i++) {
+    line += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return line;
+}
+
+function typeEffect() {
+  text += randomLine() + "\n";
+  terminal.textContent = text;
+  window.scrollTo(0, document.body.scrollHeight);
+
+  if (text.length > 10000) {
+    text = text.substring(2000);
+  }
+}
+
+setInterval(typeEffect, 50);
+</script>
+
+</body>
+</html>
